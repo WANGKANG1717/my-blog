@@ -1,8 +1,28 @@
 import './App.css'
+import {useEffect, useState} from "react";
 
 function App() {
+    const [isScrollView, setScrollView] = useState(false);
+    useEffect(() => {
+        const handleScroll = () => {
+            // 处理滚动事件的逻辑
+            if (document.documentElement.scrollTop > 300) {
+                setScrollView(true)
+            } else {
+                setScrollView(false)
+            }
+        };
+
+        // 添加滚动事件监听器
+        document.addEventListener('scroll', handleScroll);
+
+        // 在组件卸载时，移除滚动事件监听器
+        return () => {
+            document.removeEventListener('scroll', handleScroll);
+        };
+    }, []);
     return (<>
-            <header>
+            <header className={isScrollView ? 'shrink': ''}>
                 <h1>大前端：前端的扩张</h1>
             </header>
 

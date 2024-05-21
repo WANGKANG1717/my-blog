@@ -5,6 +5,7 @@
     <content url="file://$MODULE_DIR$" />
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" name="jquery-3.7.1" level="application" />
   </component>
   <component name="SonarLintModuleSettings">
     <option name="uniqueId" value="1a886a38-813e-4395-974c-2bec084fc9d3" />

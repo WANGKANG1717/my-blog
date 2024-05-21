@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>我的博客</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <style>
         body {
             background: #eee;
@@ -18,15 +19,15 @@
         }
 
         header {
-            position:relative;
-            overflow:hidden;
-            display:flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: flex-start;
-            align-content: flex-start;
-            height:50vw;
-            min-height:400px;
+            position: fixed;
+            top:0;
+            width: 100%;
+            padding: 160px 0;
+            /* 动画效果 */
+            transition: all 0.4s ease-in-out;
+            -webkit-transition: all 0.4s ease-in-out;
+            -moz-transition: all 0.4s ease-in-out;
+            overflow: hidden;
             max-height:550px;
             min-width:300px;
             color:#eee;
@@ -38,7 +39,6 @@
             position:absolute;
             bottom:0;
             left:0;
-            z-index:-1;
             background: linear-gradient(to bottom, rgba(0,0,0,0.12) 40%,rgba(27,32,48,1) 100%);
         }
         header:before{
@@ -48,25 +48,25 @@
             position:absolute;
             top:0;
             left:0;
-            -webkit-backface-visibility: hidden;
-            -webkit-transform: translateZ(0); backface-visibility: hidden;
-        scale(1.0, 1.0);
-            transform: translateZ(0);
             background-size:100%;
             background: #1B2030 url(https://images.unsplash.com/photo-1571993142257-eae0b44cf0f1?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb&ixid=eyJhcHBfaWQiOjE0NTg5fQ) no-repeat fixed 50% 0;
             animation: grow 360s  linear 10ms infinite;
             transition:all 0.4s ease-in-out;
-            z-index:-2
         }
 
         header h1 {
             font-size: 30px;
             text-indent: 40px;
             font-weight: bold;
+            position: relative;
+            z-index: 1992;
+        }
+        .shrink {
+            padding: 20px 0;
         }
         .container {
             width: 40%;
-            margin: 180px auto;
+            margin: 500px auto;
         }
 
         p {
@@ -78,6 +78,18 @@
             font-weight: bold;
         }
     </style>
+    <script>
+        $(document).on("scroll", function(){
+            if
+            ($(document).scrollTop() > 300){
+                $("header").addClass("shrink");
+            }
+            else
+            {
+                $("header").removeClass("shrink");
+            }
+        });
+    </script>
 </head>
 <body>
 
