@@ -32,10 +32,14 @@ const ArticleDetail = () => {
     const [isScrollView, setScrollView] = useState(false);
 
 
+    const [headerBeforeStyle, setHeaderBeforeStyle] = useState({width:'100px'});
+
+
+
     // 使用 `id` 从后端获取文章详情
     useEffect(() => {
-        fetchData();
 
+        fetchData();
 
         const handleScroll = () => {
             // 处理滚动事件的逻辑
@@ -49,7 +53,6 @@ const ArticleDetail = () => {
         // 添加滚动事件监听器
         document.addEventListener('scroll', handleScroll);
 
-
         // 及时销毁 editor ，重要！
         return () => {
             document.removeEventListener('scroll', handleScroll);
@@ -60,6 +63,27 @@ const ArticleDetail = () => {
         }
 
     }, [editor]);
+
+    // const [backgroundImageUrl, setBackgroundImageUrl] = useState(jsonData.default_img);
+
+    useEffect(() => {
+        if (article) {
+            // setBackgroundImageUrl(article.image || jsonData.default_img);
+            setHeaderBeforeStyle({
+                content: '""',
+                width: '100%',
+                height: '200%',
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                backgroundSize: '100%',
+                background: `#1B2030 url(${article.image || jsonData.default_img}) no-repeat fixed 50% 0`,
+                animation: 'grow 360s linear 10ms infinite',
+                transition: 'all 0.4s ease-in-out',
+            }) ;
+
+        }
+    }, [article]);
 
     const fetchData = () => {
         axios({
@@ -73,9 +97,9 @@ const ArticleDetail = () => {
             console.log("该文章详情: ", response.data); // 打印响应数据
             setArticle(response.data); // 更新文章详情的状态
             setHtml(response.data.content)
-            // console.log("设置文章内容成功");
-            // editor.disable(); // 禁用编辑器
+
             setLoading(false);
+
         }).catch(error => {
             console.log("根据id获取文章失败");
             console.error('Axios获取失败的具体错误原因: ', error);
@@ -104,14 +128,6 @@ const ArticleDetail = () => {
 
     };
 
-    // const handleScroll = () => {
-    //     // 滚动超过一定距离后隐藏头部
-    //     if (window.scrollY > 100) {
-    //         setShowHeader(false);
-    //     } else {
-    //         setShowHeader(true);
-    //     }
-    // };
 
     const backClick = () => {
         navigate(`/articleList`);
@@ -162,18 +178,19 @@ const ArticleDetail = () => {
             {/*)}*/}
 
             <header className={isScrollView ? 'shrink' : ''}>
+                <div style={headerBeforeStyle}></div>
                 <h1>{article.title}</h1>
                 <p className="article-createdate">创建时间: {formatDate(article.createdTime)}</p>
                 <p className="article-updatedate">更新时间: {formatDate(article.updatedTime)}</p>
             </header>
 
             <Editor className="w-e-text"
-                    defaultConfig={editorConfig}
-                    value={html}
-                    onCreated={setEditor}
-                    onChange={editor => setHtml(editor.getHtml())}
-                    mode="default"
-                    style={{height: '1000px', overflowY: 'hidden'}}
+                defaultConfig={editorConfig}
+                value={html}
+                onCreated={setEditor}
+                onChange={editor => setHtml(editor.getHtml())}
+                mode="default"
+                style={{height: '1000px', overflowY: 'hidden'}}
             />
 
             <button className="delete-button" onClick={backClick}>返回</button>
