@@ -27,21 +27,32 @@ const ArticleDetail = () => {
         readOnly: true //设置富文本编辑器为只读模式
     }
 
-    const [showHeader, setShowHeader] = useState(true); // 控制头部显示状态
+    // const [showHeader, setShowHeader] = useState(true); // 控制头部显示状态
 
-
+    const [isScrollView, setScrollView] = useState(false);
 
 
     // 使用 `id` 从后端获取文章详情
     useEffect(() => {
         fetchData();
 
-        // 监听滚动事件
-        window.addEventListener('scroll', handleScroll);
+
+        const handleScroll = () => {
+            // 处理滚动事件的逻辑
+            if (document.documentElement.scrollTop > 300) {
+                setScrollView(true)
+            } else {
+                setScrollView(false)
+            }
+        };
+
+        // 添加滚动事件监听器
+        document.addEventListener('scroll', handleScroll);
+
 
         // 及时销毁 editor ，重要！
         return () => {
-            window.removeEventListener('scroll', handleScroll);
+            document.removeEventListener('scroll', handleScroll);
 
             if (editor == null) return
             editor.destroy()
@@ -93,14 +104,18 @@ const ArticleDetail = () => {
 
     };
 
-    const handleScroll = () => {
-        // 滚动超过一定距离后隐藏头部
-        if (window.scrollY > 100) {
-            setShowHeader(false);
-        } else {
-            setShowHeader(true);
-        }
-    };
+    // const handleScroll = () => {
+    //     // 滚动超过一定距离后隐藏头部
+    //     if (window.scrollY > 100) {
+    //         setShowHeader(false);
+    //     } else {
+    //         setShowHeader(true);
+    //     }
+    // };
+
+    const backClick = () => {
+        navigate(`/articleList`);
+    }
 
     const formatDate = (dateString) => {
         const date = new Date(dateString);
@@ -113,53 +128,57 @@ const ArticleDetail = () => {
         return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
     };
 
+
+
+    // 加载中
+    if (!article) {
+        return <div>Loading...</div>;
+    }
     return (
-        <div className="article-container">
-            {loading ? (
-                <p className="loading">加载中...</p>
-            ) : article ? (
-                <div>
-                    {showHeader && (
-                        <header className="blog-header">
-                            {/*一个图片，如果有则渲染，没有则跳过*/}
-                            {article.image ? (
-                                    <div className="article-cover">
-                                        <img className="article-cover" src={article.image}/>
-                                    </div>
-                                ) :
-                                (
-                                    // 默认图片
-                                    <div className="article-cover">
-                                        <img className="article-cover"
-                                             src={jsonData.default_img}/>
-                                    </div>
-                                )
-                            }
-                            <h2 className="article-title">{article.title}</h2>
-                            <div className="article-date">
-                                <p className="article-createdate">创建时间: {formatDate(article.createdTime)}</p>
-                                <p className="article-updatedate">更新时间: {formatDate(article.updatedTime)}</p>
-                            </div>
-                        </header>
-                    )}
+        <>
 
-                    <Editor className="w-e-text"
-                            defaultConfig={editorConfig}
-                            value={html}
-                            onCreated={setEditor}
-                            onChange={editor => setHtml(editor.getHtml())}
-                            mode="default"
-                            style={{height: '1000px', overflowY: 'hidden'}}
-                    />
-                </div>
+            {/*{showHeader && (*/}
+            {/*    <header className="blog-header">*/}
+            {/*        /!*一个图片，如果有则渲染，没有则跳过*!/*/}
+            {/*        {article.image ? (*/}
+            {/*                <div className="article-cover">*/}
+            {/*                    <img className="article-cover" src={article.image}/>*/}
+            {/*                </div>*/}
+            {/*            ) :*/}
+            {/*            (*/}
+            {/*                // 默认图片*/}
+            {/*                <div className="article-cover">*/}
+            {/*                    <img className="article-cover"*/}
+            {/*                         src={jsonData.default_img}/>*/}
+            {/*                </div>*/}
+            {/*            )*/}
+            {/*        }*/}
+            {/*        <h2 className="article-title">{article.title}</h2>*/}
+            {/*        <div className="article-date">*/}
+            {/*            <p className="article-createdate">创建时间: {formatDate(article.createdTime)}</p>*/}
+            {/*            <p className="article-updatedate">更新时间: {formatDate(article.updatedTime)}</p>*/}
+            {/*        </div>*/}
+            {/*    </header>*/}
+            {/*)}*/}
 
-            ) : (
-                <p className="loading">文章不存在</p>
-            )}
+            <header className={isScrollView ? 'shrink' : ''}>
+                <h1>{article.title}</h1>
+                <p className="article-createdate">创建时间: {formatDate(article.createdTime)}</p>
+                <p className="article-updatedate">更新时间: {formatDate(article.updatedTime)}</p>
+            </header>
 
+            <Editor className="w-e-text"
+                    defaultConfig={editorConfig}
+                    value={html}
+                    onCreated={setEditor}
+                    onChange={editor => setHtml(editor.getHtml())}
+                    mode="default"
+                    style={{height: '1000px', overflowY: 'hidden'}}
+            />
+
+            <button className="delete-button" onClick={backClick}>返回</button>
             <button className="delete-button" onClick={deleteClick}>删除</button>
-
-        </div>
+        </>
     );
 };
 

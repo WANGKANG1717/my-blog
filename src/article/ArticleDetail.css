@@ -1,58 +1,87 @@
-.article-container {
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 20px;
-    position: relative; /* 添加相对定位 */
+body {
+    background: #eee;
+    margin: 0;
+    padding: 0;
+    font-family: 'Source Sans Pro', sans-serif;
+    color: #333;
+}
+
+@keyframes grow{
+    0% { transform: scale(1) translateY(0px)}
+    50% { transform: scale(1.2) translateY(-400px)}
+}
+
+header {
+    position: fixed;
+    top:0;
+    left: 0;
+    width: 100%;
+    padding: 160px 0;
+    /* 动画效果 */
+    transition: all 0.4s ease-in-out;
+    -webkit-transition: all 0.4s ease-in-out;
+    -moz-transition: all 0.4s ease-in-out;
+    overflow: hidden;
+    max-height:550px;
+    min-width:300px;
+    color:#eee;
+    z-index: 1992;
+}
+header:after{
+    content:"";
+    width:100%;
+    height:100%;
+    position:absolute;
+    bottom:0;
+    left:0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.12) 40%,rgba(27,32,48,1) 100%);
+}
+header:before{
+    content:"";
+    width:100%;
+    height:200%;
+    position:absolute;
+    top:0;
+    left:0;
+    background-size:100%;
+    background: #1B2030 url(https://images.unsplash.com/photo-1571993142257-eae0b44cf0f1?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb&ixid=eyJhcHBfaWQiOjE0NTg5fQ) no-repeat fixed 50% 0;
+    animation: grow 360s  linear 10ms infinite;
+    transition:all 0.4s ease-in-out;
+}
+
+header h1 {
+    font-size: 30px;
+    text-indent: 40px;
+    font-weight: bold;
+    position: relative;
+    z-index: 1992;
+}
+header p {
+    font-size: 10px;
+    position: relative;
+    z-index: 1992;
 }
 
 
-.article-cover {
-    width: 100%; /* 图片宽度充满容器 */
-    height: 500px; /* 图片高度 */
-    display: block; /* 确保图片水平居中 */
-    margin: 0 auto; /* 图片水平居中 */
-    object-fit: cover; /* 图片填充整个容器 */
-}
-
-.article-title {
-    position: absolute; /* 绝对定位 */
-    top: 20px; /* 与容器顶部的距离 */
-    left: 50%; /* 居中水平位置 */
-    transform: translateX(-50%); /* 居中 */
-    font-size: 24px; /* 标题字体大小 */
-    color: white; /* 白色字体 */
-    text-align: center; /* 居中对齐 */
-    width: 100%; /* 宽度100% */
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* 文字阴影效果，增加对比度 */
-    z-index: 1; /* 确保标题位于图片上层 */
-}
-
-.article-date {
-    position: absolute; /* 绝对定位 */
-    top: 60px; /* 与容器顶部的距离，略大于标题 */
-    left: 50%; /* 居中水平位置 */
-    transform: translateX(-50%); /* 居中 */
-    color: #fefdfd; /* 日期文字颜色 */
-    text-align: center; /* 居中对齐 */
-    z-index: 1; /* 确保日期位于图片上层 */
+.shrink {
+    padding: 20px 0;
 }
 
 .w-e-text {
-    margin-top: 20px; /* 添加一定的间距，使编辑器与标题有一定的间隔 */
+    margin-top: 500px; /* 添加一定的间距，使编辑器与标题有一定的间隔 */
 }
 
 
-.loading {
-    font-size: 18px;
-    font-style: italic;
-    color: #999;
-}
+/*.container {*/
+/*    width: 40%;*/
+/*    margin: 500px auto;*/
+/*}*/
 
-.delete-button {
-    background-color: red; /* 设置背景颜色为红色 */
-    color: white; /* 设置文字颜色为白色 */
-    border: none; /* 移除边框 */
-    padding: 5px 10px; /* 设置内边距 */
-    cursor: pointer; /* 当鼠标悬停时显示手形图标 */
-    margin-top: 10px; /* 与上方元素的间距 */
-}
+/*p {*/
+/*    margin: 0 0 40px 0;*/
+/*    line-height: 24px;*/
+/*}*/
+
+/*strong {*/
+/*    font-weight: bold;*/
+/*}*/
