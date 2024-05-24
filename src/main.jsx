@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import ArticleDetail from "./article/ArticleDetail.jsx";
+import ArticleAdd from "./article/ArticleAdd.jsx";
 
 import './index.css'
 
@@ -20,6 +21,10 @@ const router=createBrowserRouter([
         {
             path: '/articleDetail/:id',
             element: <ArticleDetail />
+        },
+        {
+            path: '/articleAdd',
+            element: <ArticleAdd />
         },
         {
             path: '/home',

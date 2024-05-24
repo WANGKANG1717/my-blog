@@ -64,20 +64,21 @@ function App() {
     * */
     const addClick = async () => {
         try {
-            axios({
-                method: 'post',
-                url: 'http://localhost:8080/v1/addArticle',
-                data: {
-                    title: '新增测试标题',
-                    content: '新增测试内容'
-                }
-            }).then(response => {
-                console.log('成功响应:', response);
-                //     手动重新渲染并获取数据
-                fetchData();
-            }).catch(error => {
-                console.error('请求错误:', error);
-            });
+            // axios({
+            //     method: 'post',
+            //     url: 'http://localhost:8080/v1/addArticle',
+            //     data: {
+            //         title: '新增测试标题',
+            //         content: '新增测试内容'
+            //     }
+            // }).then(response => {
+            //     console.log('成功响应:', response);
+            //     //     手动重新渲染并获取数据
+            //     fetchData();
+            // }).catch(error => {
+            //     console.error('请求错误:', error);
+            // });
+            navigate('/articleAdd')
 
         } catch (error) {
             console.error('Error:', error);
@@ -113,7 +114,7 @@ function App() {
 
         <div className="card">
             <button onClick={addClick}>
-                测试新增文章
+                新建文章
             </button>
 
             <button onClick={pageClickPlus}>

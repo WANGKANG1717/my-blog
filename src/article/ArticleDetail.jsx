@@ -153,30 +153,6 @@ const ArticleDetail = () => {
     return (
         <>
 
-            {/*{showHeader && (*/}
-            {/*    <header className="blog-header">*/}
-            {/*        /!*一个图片，如果有则渲染，没有则跳过*!/*/}
-            {/*        {article.image ? (*/}
-            {/*                <div className="article-cover">*/}
-            {/*                    <img className="article-cover" src={article.image}/>*/}
-            {/*                </div>*/}
-            {/*            ) :*/}
-            {/*            (*/}
-            {/*                // 默认图片*/}
-            {/*                <div className="article-cover">*/}
-            {/*                    <img className="article-cover"*/}
-            {/*                         src={jsonData.default_img}/>*/}
-            {/*                </div>*/}
-            {/*            )*/}
-            {/*        }*/}
-            {/*        <h2 className="article-title">{article.title}</h2>*/}
-            {/*        <div className="article-date">*/}
-            {/*            <p className="article-createdate">创建时间: {formatDate(article.createdTime)}</p>*/}
-            {/*            <p className="article-updatedate">更新时间: {formatDate(article.updatedTime)}</p>*/}
-            {/*        </div>*/}
-            {/*    </header>*/}
-            {/*)}*/}
-
             <header className={isScrollView ? 'shrink' : ''}>
                 <div style={headerBeforeStyle}></div>
                 <h1>{article.title}</h1>

@@ -1,0 +1,15 @@
+body {
+    background: #eee;
+    margin: 0;
+    padding: 0;
+    font-family: 'Source Sans Pro', sans-serif;
+    color: #333;
+}
+
+.w-e-tool {
+    margin-top: 60px; /* 添加一定的间距，使编辑器与标题有一定的间隔 */
+}
+.w-e-text {
+    margin-top: 30px; /* 添加一定的间距，使编辑器与标题有一定的间隔 */
+}
+
