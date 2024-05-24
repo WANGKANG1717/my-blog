@@ -1,4 +1,4 @@
-import  { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {useNavigate, useParams} from 'react-router-dom';
 import axios from 'axios';
 import jsonData from "./ArticleDetail.json";
@@ -9,6 +9,9 @@ import '@wangeditor/editor/dist/css/style.css' // 引入 css
 import { Editor,  } from '@wangeditor/editor-for-react'
 import {  Toolbar } from '@wangeditor/editor-for-react'
 // import { IDomEditor, IEditorConfig, IToolbarConfig } from '@wangeditor/editor'
+
+// 引入 antd design的组件
+import { Button } from 'antd';
 
 const ArticleAdd = () => {
     const { id } = useParams();
@@ -99,8 +102,8 @@ const ArticleAdd = () => {
                     style={{height: '500px', overflowY: 'hidden'}}
             />
 
-            <button className="delete-button" onClick={backClick}>返回</button>
-            <button className="delete-button" onClick={publishClick}>发布</button>
+            <Button type="primary" className="delete-button" onClick={backClick}>返回</Button>
+            <Button type="primary" className="delete-button" onClick={publishClick}>发布</Button>
         </>
     );
 };
