@@ -46,6 +46,38 @@ function App() {
 
     }
 
+    //格式化时间
+    const formatDate = (dateString) => {
+        const date = new Date(dateString);
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        const seconds = String(date.getSeconds()).padStart(2, '0');
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    };
+
+
+    return (<>
+        <h3>当前是第{page}页，每页{size}个篇文章</h3>
+        {/*article_list是一个json数组，现在需要用卡片的形式列举*/}
+        <div className="article_list">
+            {article_list && article_list.map((item, index) => {
+                return (
+                    <div className="article_card" key={index} >
+                        <h4 >{item.title}</h4>
+                        {/*<p>{item.content}</p>*/}
+                        <p>{formatDate(item.updatedTime)}</p>
+                    </div>
+                )
+            })}
+        </div>
+
+
+
+    </>)
+
 
 
 
