@@ -1,72 +1,65 @@
-body {
-  background: #eee;
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.article_card {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 10px;
+  margin: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+.article_card h4 {
   margin: 0;
   padding: 0;
-  font-family: 'Source Sans Pro', sans-serif;
-  color: #333;
-}
-
-@keyframes grow{
-  0% { transform: scale(1) translateY(0px)}
-  50% { transform: scale(1.2) translateY(-400px)}
-}
-
-header {
-  position: fixed;
-  top:0;
-  width: 100%;
-  padding: 160px 0;
-  /* 动画效果 */
-  transition: all 0.4s ease-in-out;
-  -webkit-transition: all 0.4s ease-in-out;
-  -moz-transition: all 0.4s ease-in-out;
-  overflow: hidden;
-  max-height:550px;
-  min-width:300px;
-  color:#eee;
-}
-header:after{
-  content:"";
-  width:100%;
-  height:100%;
-  position:absolute;
-  bottom:0;
-  left:0;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.12) 40%,rgba(27,32,48,1) 100%);
-}
-header:before{
-  content:"";
-  width:100%;
-  height:200%;
-  position:absolute;
-  top:0;
-  left:0;
-  background-size:100%;
-  background: #1B2030 url(https://images.unsplash.com/photo-1571993142257-eae0b44cf0f1?ixlib=rb-1.2.1&q=85&fm=jpg&crop=entropy&cs=srgb&ixid=eyJhcHBfaWQiOjE0NTg5fQ) no-repeat fixed 50% 0;
-  animation: grow 360s  linear 10ms infinite;
-  transition:all 0.4s ease-in-out;
-}
-
-header h1 {
-  font-size: 30px;
-  text-indent: 40px;
-  font-weight: bold;
-  position: relative;
-  z-index: 1992;
-}
-.shrink {
-  padding: 20px 0;
-}
-.container {
-  width: 40%;
-  margin: 500px auto;
-}
-
-p {
-  margin: 0 0 40px 0;
-  line-height: 24px;
-}
-
-strong {
+  font-size: 20px;
   font-weight: bold;
 }
+.article_card p {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+/*!*强行禁用鼠标事件以达到只读的效果*!*/
+/*.w-e-text{*/
+/*  pointer-events: none;*/
+/*}*/

@@ -1,74 +1,16 @@
+import {useState} from 'react'
 import './App.css'
-import {useEffect, useState} from "react";
+import {useEffect} from 'react'
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 function App() {
-    const [isScrollView, setScrollView] = useState(false);
-    useEffect(() => {
-        const handleScroll = () => {
-            // 处理滚动事件的逻辑
-            if (document.documentElement.scrollTop > 300) {
-                setScrollView(true)
-            } else {
-                setScrollView(false)
-            }
-        };
+    // useState钩子函数:初始渲染时设定count为0 并负责后续的更新
+    const [page, setPage] = useState(0)
+    const [size] = useState(3)
+    const navigate = useNavigate();
 
-        // 添加滚动事件监听器
-        document.addEventListener('scroll', handleScroll);
 
-        // 在组件卸载时，移除滚动事件监听器
-        return () => {
-            document.removeEventListener('scroll', handleScroll);
-        };
-    }, []);
-    return (<>
-            <header className={isScrollView ? 'shrink': ''}>
-                <h1>大前端：前端的扩张</h1>
-            </header>
-
-            <section className="container">
-                <p>
-                    回到十年前，前端技术就像一名戴着厚重眼镜的书呆子，总是小心翼翼，被各种各样的浏览器兼容性问题欺负（就像在小学被欺负一样）。 </p>
-
-                <p>
-                    但随着时间的推移，这个书呆子开始锻炼，变得越来越强壮，终于能够对抗那些讨厌的兼容性问题。 </p>
-
-                <p>
-                    进入中学时期，前端技术遇到了那个改变它一生的朋友——jQuery。在jQuery的帮助下，前端技术变得更加自信，能够在各种浏览器之间轻松穿梭（就像找到了武林秘籍，功力大增）。 </p>
-
-                <p>
-                    随后，前端技术开始追求更高的境界。它遇到了三位美丽的姑娘：Angular、React和Vue。这三位姑娘带给了前端技术无尽的魅力，让它迅速崛起，成为了技术江湖中的一股新兴力量。 </p>
-
-                <p>
-                    如今，前端技术已经变得越来越强大，像一个熟练掌握各种武功的高手。它的发展速度之快，令人瞠目结舌，仿佛在短短十年内成为了武林盟主。它带领着一群忠诚的拜金党（程序员），在技术江湖中闯荡，创造了一个又一个的传奇。
-
-                </p>
-
-                <p>
-                    而现在，前端技术正在为未来的挑战做准备，它还能带给我们多少惊喜，以及如何抵抗那些不断涌现的挑战者？让我们一起拭目以待，看这场武林大戏如何演绎。 </p>
-                <p>
-                    前端技术开发在过去的十年里经历了从HTML、CSS到JavaScript的演变。在这个历程中，前端工程师的角色也发生了变化，他们不再只是单纯的代码开发者，还需要与设计师、产品经理、运营人员等其他团队成员协作，共同完成网站的开发。
-
-                </p>
-
-                <p>
-                    HTML5和CSS3，这两个神秘代码世界的统治者，它们的名字听起来像是一对科学家的昵称，但它们的影响力却是无与伦比的：让我们的网页从普通变得绚丽多彩。
-                </p>
-                作为一名网页开发者，我们经常需要面对一些令人头疼的问题：浏览器兼容性、页面加载速度缓慢等。但是，当HTML5和CSS3出现在我们的视野中时，一切都变得不一样了。作为一名网页开发者，我们经常需要面对一些令人头疼的问题：浏览器兼容性、页面加载速度缓慢等。但是，当HTML5和CSS3出现在我们的视野中时，一切都变得不一样了。
-                <p>
-                    HTML5是一种用于网页开发的语言，它具有更强的多媒体功能，比如说可以轻松地嵌入音频和视频。它还具有更强的语义，使我们可以更容易地描述页面内容。
-                </p>
-                <p>
-                    而CSS3则是一种用于美化网页的语言，它提供了更多的样式选项，比如说可以实现圆角、阴影等效果。它还支持响应式设计，可以让我们的网页在不同的设备上都能得到最佳的展示效果。
-                </p>
-                <p>
-                    用HTML5和CSS3开发的网页不仅美观，而且更快。我们不再需要使用大量的JavaScript代码来实现一些简单的功能，因为HTML5和CSS3已经帮我们完成了这些工作。
-                </p>
-                <p>
-                    不仅如此，HTML5和CSS3还使得网页开发变得更有趣。我们可以创造出各种各样的动画效果，比如说滚动、旋转等，而不需要依赖任何第三方工具。这不仅让我们的网页更具吸引力，也使我们的用户更容易理解和使用。
-                </p>
-            </section>
-        </>)
 }
 
 export default App

@@ -1,0 +1,58 @@
+.article-container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative; /* 添加相对定位 */
+}
+
+
+.article-cover {
+    width: 100%; /* 图片宽度充满容器 */
+    height: 500px; /* 图片高度 */
+    display: block; /* 确保图片水平居中 */
+    margin: 0 auto; /* 图片水平居中 */
+    object-fit: cover; /* 图片填充整个容器 */
+}
+
+.article-title {
+    position: absolute; /* 绝对定位 */
+    top: 20px; /* 与容器顶部的距离 */
+    left: 50%; /* 居中水平位置 */
+    transform: translateX(-50%); /* 居中 */
+    font-size: 24px; /* 标题字体大小 */
+    color: white; /* 白色字体 */
+    text-align: center; /* 居中对齐 */
+    width: 100%; /* 宽度100% */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* 文字阴影效果，增加对比度 */
+    z-index: 1; /* 确保标题位于图片上层 */
+}
+
+.article-date {
+    position: absolute; /* 绝对定位 */
+    top: 60px; /* 与容器顶部的距离，略大于标题 */
+    left: 50%; /* 居中水平位置 */
+    transform: translateX(-50%); /* 居中 */
+    color: #fefdfd; /* 日期文字颜色 */
+    text-align: center; /* 居中对齐 */
+    z-index: 1; /* 确保日期位于图片上层 */
+}
+
+.w-e-text {
+    margin-top: 20px; /* 添加一定的间距，使编辑器与标题有一定的间隔 */
+}
+
+
+.loading {
+    font-size: 18px;
+    font-style: italic;
+    color: #999;
+}
+
+.delete-button {
+    background-color: red; /* 设置背景颜色为红色 */
+    color: white; /* 设置文字颜色为白色 */
+    border: none; /* 移除边框 */
+    padding: 5px 10px; /* 设置内边距 */
+    cursor: pointer; /* 当鼠标悬停时显示手形图标 */
+    margin-top: 10px; /* 与上方元素的间距 */
+}
