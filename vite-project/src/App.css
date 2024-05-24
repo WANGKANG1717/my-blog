@@ -1,0 +1,25 @@
+header{
+  /*添加背景图片*/
+  background-image: url("https://t.alcy.cc/moez");
+  /*设置背景图片的大小*/
+  /*header的高度*/
+  height: 500px;
+  display: flex;
+  align-items: center;
+}
+h1{
+  /*文字颜色*/
+  color: red;
+  /*文字大小*/
+  font-size: 50px;
+}
+section{
+  /*占比50%*/
+  width: 50%;
+  /*文字居中*/
+  margin: 0 auto;
+}
+p{
+  margin-top: 30px;
+  /*padding-top: 30px;*/
+}
