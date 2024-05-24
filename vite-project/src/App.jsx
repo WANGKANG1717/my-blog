@@ -38,7 +38,9 @@ const App = () => {
                     padding: '20px',
                 }
             }>
-                <h1>创建文章</h1>
+                <h1 style={{
+                    fontSize: '50px',
+                }}>创建文章</h1>
                 <div>
                     <h2>输入标题</h2>
                     <Input placeholder="文章标题" />
