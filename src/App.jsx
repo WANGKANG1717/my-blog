@@ -59,29 +59,74 @@ function App() {
     };
 
 
+    /*
+    * 按钮点击函数
+    * */
+    const addClick = async () => {
+        try {
+            axios({
+                method: 'post',
+                url: 'http://localhost:8080/v1/addArticle',
+                data: {
+                    title: '新增测试标题',
+                    content: '新增测试内容'
+                }
+            }).then(response => {
+                console.log('成功响应:', response);
+                //     手动重新渲染并获取数据
+                fetchData();
+            }).catch(error => {
+                console.error('请求错误:', error);
+            });
+
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    };
+
+    const pageClickPlus = () => {
+        // setPage((count) => count + 1);
+        setPage(page + 1);
+    }
+    const pageClickMinus = () => {
+        // setPage((count) => count - 1);
+        setPage(page - 1);
+    }
+    const handleCardClick = (id) => {
+        navigate(`/articleDetail/${id}`);
+    };
+
+
     return (<>
         <h3>当前是第{page}页，每页{size}个篇文章</h3>
         {/*article_list是一个json数组，现在需要用卡片的形式列举*/}
         <div className="article_list">
             {article_list && article_list.map((item, index) => {
                 return (
-                    <div className="article_card" key={index} >
-                        <h4 >{item.title}</h4>
-                        {/*<p>{item.content}</p>*/}
+                    <div className="article_card" key={index}>
+                        <h4 onClick={() => handleCardClick(item.id)}>{item.title}</h4>
                         <p>{formatDate(item.updatedTime)}</p>
                     </div>
                 )
             })}
         </div>
 
+        <div className="card">
+            <button onClick={addClick}>
+                测试新增文章
+            </button>
+
+            <button onClick={pageClickPlus}>
+                页数+1
+            </button>
+
+            <button onClick={pageClickMinus}>
+                页数-1
+            </button>
+        </div>
 
 
     </>)
-
-
-
-
-
 
 
 }
