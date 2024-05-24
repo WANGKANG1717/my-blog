@@ -3,19 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <title>斗破苍穹</title>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <style>
+        /*@keyframes grow{*/
+        /*    0% { transform: scale(1) translateY(0px)}*/
+        /*    50% { transform: scale(1.2) translateY(-400px)}*/
+        /*}*/
+        header {
+                position: fixed;
+                top:0;
+                width: 100%;
+                padding: 160px 0;
+                /* 动画效果 */
+                transition: all 0.4s ease-in-out;
+                -webkit-transition: all 0.4s ease-in-out;
+                -moz-transition: all 0.4s ease-in-out;
+                overflow: hidden;
+                max-height:550px;
+                min-width:300px;
+                color:#eee;
+        }
+        header:before {
+                content: "";
+                width: 100%;
+                height: 200%;
+                position: absolute;
+                top: 0;
+                left: 0;
+                background: url("https://img1.baidu.com/it/u=917705881,3434729970&fm=253&fmt=auto&app=120&f=JPEG?w=660&h=276");
+                background-size: 100%;
+                /*animation: grow 360s  linear 10ms infinite;*/
+                transition:all 0.4s ease-in-out;
+        }
+        header:after{
+            content:"";
+            width:100%;
+            height:100%;
+            position:absolute;
+            bottom:0;
+            left:0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.12) 40%,rgba(27,32,48,1) 100%);
+        }
+
+
+        header h1 {
+            font-size: 30px;
+            text-indent: 40px;
+            font-weight: bold;
+            position: relative;
+            z-index: 1992;
+        }
+        .container {
+            width: 60%;
+            margin: 500px auto;
+        }
+        .shrink {
+                padding: 20px 0;
+        }
+        p {
+            margin: 0 0 40px 0;
+            line-height: 24px;
+        }
     </style>
+
+<script>
+        function onScroll() {
+                const scrollPos = 150;
+                if ($(document).scrollTop() > scrollPos)
+                {
+                        $("header").addClass("shrink");
+                }
+                else
+                {
+                        $("header").removeClass("shrink");
+                }
+        }
+
+        $(document).on("scroll", onScroll);
+</script>
 </head>
 
 <body>
 
 <header>
-    <h1>第一章 陨落的天才</h1>
+        <h1>第一章 陨落的天才</h1>
 </header>
 
-<section >
-
-    <div id="content">
+<section class="container">
         <p>“斗之力，三段！”</p>
         <p>望着测验魔石碑上面闪亮得甚至有些刺眼的五个大字，少年面无表情，唇角有着一抹自嘲，紧握的手掌，因为大力，而导致略微尖锐的指甲深深的刺进了掌心之中，带来一阵阵钻心的疼痛…</p>
         <p>“萧炎，斗之力，三段！级别：低级！”测验魔石碑之旁，一位中年男子，看了一眼碑上所显示出来的信息，语气漠然的将之公布了出来…</p>
@@ -72,9 +146,11 @@
         <p>站在原地望着少年那恍如与世隔绝的孤独背影，萧薰儿踌躇了一会，然后在身后一干嫉妒的狼嚎声中，快步追了上去，与少年并肩而行…</p>
         <p>（土豆新书开张，如果觉得满意，请各位新老书友点击收藏，收下本书，土豆感激不尽^_^,另外，别忘记票票哦，再有，谢谢一路跟来的剑圣书友，爱死你们了，不管新书是否还能得到你们的继续支持，不过土豆依旧要说声谢谢，还是以前的那句话，没有你们的支持，去年五月，剑圣，便将会太监，那时候的大地震，让身在四川的土豆到处躲命，根本没时间码字更新，可因为大家的支持，土豆依然未曾断更过，晚上去网吧上网还被怕死的网管赶出来，鄙视一下那贪生怕死的货^_^。</p>
         <p>有了你们的支持，才使得剑圣走过风雨一路^_^书群少有管理，土豆在这里多谢几位管理，剑圣的最后几天更新缓慢，请大家原谅，毕竟新书太耗神了，不过两天之内，剑圣便将完美结局，不会留有任何烂尾之嫌！）</p>
-    </div>
-    <a>上一章</a>
-    <a href="baidu.com">下一章</a>
+        <div style="text-align: center">
+            <a>上一章</a>
+            <a href="https://doupo.935666.xyz/doupo/2.html">下一章</a>
+        </div>
+
 </section>
 
 
