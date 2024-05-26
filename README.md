@@ -1,3 +1,11 @@
+#### Vite+React 作业
+
+##### 1. 创建文章界面
+
+![image-20240526134029632](img/image-20240526134029632.png)
+
+
+
 # [在 Vite 中使用](https://ant-design.antgroup.com/docs/react/use-with-vite-cn)
 
 [Vite](https://cn.vitejs.dev/) 是业界最优秀的 React 应用开发工具之一，本文会尝试在 Vite 创建的工程中使用 `antd` 组件，并自定义 Vite 的配置以满足各类工程化需求。
