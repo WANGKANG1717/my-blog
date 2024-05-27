@@ -1,0 +1,22 @@
+# 应用服务 WEB 访问端口
+server:
+  port: 8080
+
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    initial-size: 10
+    max-active: 50
+    max-wait: 1000
+    min-idle: 10
+    url:
+    username:
+    password:
+    validation-query: SELECT 1
+  jpa:
+    hibernate:
+      dialect: org.hibernate.dialect.MySQL5InnoDBDialect
+      use-new-id-generator-mappings: false
+    show-sql: true
+    database: mysql

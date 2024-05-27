@@ -1,0 +1,39 @@
+//这是gradle的配置文件. 他用来帮助我们设置项目依赖了那些其他工具和工程
+plugins {
+    id 'org.springframework.boot' version '2.6.13'
+    id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+    id 'java'
+    id 'checkstyle'
+}
+
+group = 'com.xjd.course'
+version = '0.0.1-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    // 使用jpa链接数据库
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // mysql驱动
+    implementation "mysql:mysql-connector-java:8.0.26"
+    // 添加Swagger 3依赖
+    implementation 'org.springdoc:springdoc-openapi-ui:1.8.0'
+
+    compileOnly 'org.projectlombok:lombok:1.18.32'
+
+    annotationProcessor(
+            "org.projectlombok:lombok:1.18.32",
+    )
+
+}
+
+checkstyle {
+    configFile = file('config/checkstyle.xml')
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
