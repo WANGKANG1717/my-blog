@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Form, Input, Button } from 'antd';
 import './ArticleForm.css';
 
+
 const ArticleFormComponent = () => {
     const [form] = Form.useForm();
 
@@ -12,6 +13,7 @@ const ArticleFormComponent = () => {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+
                 },
                 body: JSON.stringify(values),
                 // values
