@@ -41,6 +41,7 @@ import { ref } from 'vue';
 import { onMounted } from 'vue';
 import request from './utils/request.js';
 import Article from './components/Aritcle.vue';
+import { ElMessage } from 'element-plus';
 const articleList = ref([
   { id: 1, title: '文章1', content: '内容1', createTime: '2022-01-01', publishedTime: '2022-01-01' },
   { id: 2, title: '文章2', content: '内容2', createTime: '2022-01-02', publishedTime: '2022-01-01' },
@@ -76,6 +77,8 @@ const handleCurrentChange = (page) => {
 
 const add = () => {
   console.log('新增文章');
+  this.form.title = '';
+  this.form.content = '';
   dialogFormVisible.value = true;
 };
 const dialogFormVisible = ref(false);
@@ -88,6 +91,7 @@ const handleAdd = () => {
     console.log(res);
     dialogFormVisible.value = false;
     load();
+    ElMessage.success('新增成功');
   });
 };
 </script>
