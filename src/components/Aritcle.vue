@@ -12,6 +12,8 @@
 </template>
 
 <script setup>
+import request from '@/utils/request';
+import { ElMessage } from 'element-plus';
 defineProps({
   article: {
     type: Object,
@@ -26,6 +28,10 @@ defineProps({
 
 const handleDelete = () => {
   console.log('删除文章');
+  request.delete('/api/articles/' + article.id).then(() => {
+    console.log('删除成功');
+  });
+  ElMessage.success('删除成功');
 };
 </script>
 

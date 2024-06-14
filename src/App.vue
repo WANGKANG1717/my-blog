@@ -18,19 +18,53 @@
         @current-change="handleCurrentChange"
       />
     </div>
+    <el-dialog v-model="dialogFormVisible" title="新增文章" width="500px">
+      <el-form :model="form">
+        <el-form-item label="标题">
+          <el-input v-model="form.title" placeholder="请输入标题" />
+        </el-form-item>
+        <el-form-item label="内容">
+          <el-input v-model="form.content" :rows="20" type="textarea" placeholder="请输入内容" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="dialogFormVisible = false">取消</el-button>
+          <el-button type="primary" @click="handleAdd">新增</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 <script setup>
 import { ref } from 'vue';
+import { onMounted } from 'vue';
+import request from './utils/request.js';
 import Article from './components/Aritcle.vue';
-const articleList = [
-  { id: 1, title: '文章1', content: '内容1', createTime: '2022-01-01', publishedTim: '2022-01-01' },
-  { id: 2, title: '文章2', content: '内容2', createTime: '2022-01-02', publishedTim: '2022-01-01' },
-];
-const load = () => {};
+const articleList = ref([
+  { id: 1, title: '文章1', content: '内容1', createTime: '2022-01-01', publishedTime: '2022-01-01' },
+  { id: 2, title: '文章2', content: '内容2', createTime: '2022-01-02', publishedTime: '2022-01-01' },
+]);
 const currentPage = ref(1);
 const pageSize = ref(2);
-const total = 2;
+const total = ref(2);
+
+const load = () => {
+  console.log('加载文章列表');
+  const data = {
+    pageSize: pageSize.value,
+    pageNum: currentPage.value,
+  };
+  request.post('/home/get_all_article', data).then((res) => {
+    console.log(res);
+    articleList.value = res.data.list;
+    total.value = parseInt(res.data.total);
+  });
+};
+onMounted(() => {
+  load();
+});
+
 const handleSizeChange = (size) => {
   pageSize.value = size;
   load();
@@ -40,7 +74,22 @@ const handleCurrentChange = (page) => {
   load();
 };
 
-const add = () => {};
+const add = () => {
+  console.log('新增文章');
+  dialogFormVisible.value = true;
+};
+const dialogFormVisible = ref(false);
+const form = ref({
+  title: '',
+  content: '',
+});
+const handleAdd = () => {
+  request.post('/home/add_article', form.value).then((res) => {
+    console.log(res);
+    dialogFormVisible.value = false;
+    load();
+  });
+};
 </script>
 <style scoped lang="scss">
 .app {
