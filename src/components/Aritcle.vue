@@ -7,21 +7,23 @@
       </div>
     </template>
     <p>{{ article.content }}</p>
-    <template #footer>{{ article.publishedTime }}</template>
+    <template #footer>{{ formatDate(article.start_time) }}</template>
   </el-card>
 </template>
 
 <script setup>
-import request from '@/utils/request';
+import request from '../utils/request';
+import formatDate from '../utils/formatDate';
 import { ElMessage } from 'element-plus';
 defineProps({
   article: {
     type: Object,
     default: () => ({
-      id: 1,
+      article_id: 1,
       title: '标题',
       content: '内容',
-      publishedTime: '发布时间',
+      start_time: '发布时间',
+      update_time: '更新时间',
     }),
   },
 });

@@ -49,6 +49,10 @@ const articleList = ref([
 const currentPage = ref(1);
 const pageSize = ref(2);
 const total = ref(2);
+const form = ref({
+  title: '',
+  content: '',
+});
 
 const load = () => {
   console.log('加载文章列表');
@@ -77,17 +81,14 @@ const handleCurrentChange = (page) => {
 
 const add = () => {
   console.log('新增文章');
-  this.form.title = '';
-  this.form.content = '';
+  form.value.title = '';
+  form.value.content = '';
   dialogFormVisible.value = true;
 };
 const dialogFormVisible = ref(false);
-const form = ref({
-  title: '',
-  content: '',
-});
+
 const handleAdd = () => {
-  request.post('/home/add_article', form.value).then((res) => {
+  request.post('/home/new_article', form.value).then((res) => {
     console.log(res);
     dialogFormVisible.value = false;
     load();
