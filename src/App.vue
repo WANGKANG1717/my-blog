@@ -6,7 +6,7 @@
     </div>
     <div class="content">
       <template v-for="article in articleList" :key="article.id">
-        <Article :article="article" />
+        <Article :article="article" @load_data="load" />
       </template>
       <el-pagination
         v-model:current-page="currentPage"

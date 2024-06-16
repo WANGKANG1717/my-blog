@@ -72,12 +72,15 @@ const update = () => {
   Object.assign(form.value, props.article);
 };
 
+const $emit = defineEmits(['load_data']);
+
 const handleUpdate = () => {
   console.log('更新文章');
-  request.put('/articles/', form.value).then(() => {
+  request.post('/home/update_article', form.value).then(() => {
     console.log('更新成功');
     dialogFormVisible.value = false;
     ElMessage.success('更新成功');
+    $emit('load_data');
   });
 };
 </script>
