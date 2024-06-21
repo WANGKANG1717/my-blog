@@ -11,7 +11,7 @@ const AddBlog = () => {
 
     const handleSubmit = async () => {
         try {
-            await axios.post('https://d7f399fb-5004-44f0-a8df-91a97d1da325.mock.pstmn.io/api/add_article', {
+            await axios.post('https://d7f399fb-5004-44f0-a8df-91a97d1da325.mock.pstmn.io/api/article', {
                 "title": title,
                 "content": content
             });
