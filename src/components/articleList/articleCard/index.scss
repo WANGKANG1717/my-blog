@@ -1,0 +1,25 @@
+.article-card {
+  margin-bottom: 20px;
+
+  .card-title {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .author {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: flex-start;
+    align-items: center;
+
+    .avatar {
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+    }
+  }
+}

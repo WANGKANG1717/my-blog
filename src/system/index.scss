@@ -1,0 +1,39 @@
+.vertical-layout {
+  min-height: 100vh;
+
+  .sider-bar {
+
+    .logo-box {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 10px;
+
+      .app-name {
+        color: #707070;
+      }
+    }
+
+    .logo-image {
+      margin-right: 10px;
+    }
+  }
+
+  .header {
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    cursor: pointer;
+
+    .user-name {
+      color: #ffffff;
+    }
+  }
+
+  .content {
+    padding: 40px;
+  }
+}
