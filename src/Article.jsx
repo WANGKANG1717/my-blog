@@ -29,7 +29,7 @@ function Article() {
     }, []);
 
     useEffect(() => {
-        axios.get(`https://d7f399fb-5004-44f0-a8df-91a97d1da325.mock.pstmn.io/api/article/${id}`)
+        axios.get(`https://d7f399fb-5004-44f0-a8df-91a97d1da325.mock.pstmn.io/api/article/${articleId}`)
             .then(response => {
                 console.log(response);
                 console.log(response.data.data);
