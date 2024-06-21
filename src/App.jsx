@@ -16,7 +16,7 @@ const App = () => {
                 <div>
                     <Routes>
                         <Route path="/" element={<AddBlog />} />
-                        <Route path="/article/:id" element={<Article />} />
+                        <Route path="/article/:articleId" element={<Article />} />
                     </Routes>
                 </div>
             </Router>
